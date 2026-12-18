@@ -19,16 +19,36 @@ const listaVideos = [
 ];
 
 // ---------- 2. TUS ENLACES (aparecen en el encabezado, junto al nombre) ----------
+// "icono" es el logo original completo (SVG) con sus colores de marca.
 const listaEnlaces = [
   {
     nombre: "YouTube",
     direccion: "https://youtube.com/@angelcaldas.musica",
-    icono: '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>'
+    icono: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="0.5" y="3.5" width="23" height="17" rx="5" fill="#FF0000"/>
+        <path d="M9.6 8.4v7.2l6.2-3.6z" fill="#FFFFFF"/>
+      </svg>`
   },
   {
     nombre: "Instagram",
     direccion: "https://www.instagram.com/angel_rafael_01",
-    icono: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3"/>'
+    icono: `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="degradadoInstagram" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#FEDA75"/>
+            <stop offset="0.3" stop-color="#FA7E1E"/>
+            <stop offset="0.55" stop-color="#D62976"/>
+            <stop offset="0.8" stop-color="#962FBF"/>
+            <stop offset="1" stop-color="#4F5BD5"/>
+          </linearGradient>
+        </defs>
+        <rect x="0.5" y="0.5" width="23" height="23" rx="6.5" fill="url(#degradadoInstagram)"/>
+        <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <circle cx="16.4" cy="7.6" r="1" fill="#FFFFFF"/>
+      </svg>`
   }
 ];
 
@@ -64,8 +84,8 @@ const contenedorEnlaces = document.getElementById("listaEnlaces");
 listaEnlaces.forEach((enlace) => {
   const elemento = document.createElement("li");
   elemento.innerHTML = `
-    <a class="${enlace.nombre.toLowerCase()}" href="${enlace.direccion}" target="_blank" rel="noopener noreferrer" aria-label="${enlace.nombre}">
-      <svg viewBox="0 0 24 24" aria-hidden="true">${enlace.icono}</svg>
+    <a href="${enlace.direccion}" target="_blank" rel="noopener noreferrer" aria-label="${enlace.nombre}">
+      ${enlace.icono}
       <span class="sr-only">${enlace.nombre}</span>
     </a>`;
   contenedorEnlaces.appendChild(elemento);
@@ -101,14 +121,16 @@ diapositivas.forEach((_, indice) => {
 mostrarDiapositiva(0);
 reiniciarTemporizador();
 
-// ---------- 6. SCROLL: barra de progreso, sombra del encabezado y aparición ----------
+// ---------- 6. SCROLL: progreso, sombra del encabezado, botón subir y aparición ----------
 const barraProgreso = document.getElementById("progreso");
 const encabezado = document.getElementById("encabezado");
+const botonSubir = document.getElementById("botonSubir");
 
 function alHacerScroll() {
   const recorrido = document.documentElement.scrollHeight - window.innerHeight;
   barraProgreso.style.width = (recorrido > 0 ? (window.scrollY / recorrido) * 100 : 0) + "%";
   encabezado.classList.toggle("compacto", window.scrollY > 10);
+  botonSubir.classList.toggle("visible", window.scrollY > 400);
 }
 window.addEventListener("scroll", alHacerScroll, { passive: true });
 alHacerScroll();
